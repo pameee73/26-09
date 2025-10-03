@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pamela Siboney</title>
+    <body>
+   <h1 class="titulo-principal">✿ Mi Portafolio ✿</h1>
+   <div id="show"></div>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+      h1.titulo-principal {
+  text-align: center;
+  margin: 20px 0;
+  font-family: 'Arial', sans-serif;
+  color: #ff6b6b;
+  font-size: 2.5em;
+}
+
+/* Estilos para los títulos de las tarjetas */
+div#show div h1 {
+  font-size: 1.2em;
+  color: #333;  /* Color diferente */
+  margin-bottom: 10px;
+  font-family: Arial;
+}
+div#show div p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.87em;  /* Opcional: ajusta el tamaño */
+  line-height: 1.5;    /* Opcional: mejor espaciado entre líneas */
+}
+div#show div img {
+  width: 100%;  /* Ocupa todo el ancho del contenedor */
+  height: 250px;  /* Altura fija para todas */
+  object-fit: cover;  /* Recorta la imagen sin deformarla */
+  display: block;  /* Elimina espacios debajo de la imagen */
+}
+      *{
+        margin: 0;
+        padding: 0;
+      }
+
+    div#show{
+      width:800px;
+      margin: 0 auto;
+      background: pink;
+      font-family: Arial;
+
+    }
+
+    div#show  div{
+      border: 1px solid black;
+      width: calc(46% - 2px);
+      padding: 1%;
+      margin: 1%;
+      float: left;
+      font-family: Arial;
+    }
+
+
+    div#show  div.destacado{
+      border: 1px solid black;
+      width: calc(96% - 2px);
+      padding: 1%;
+      margin: 1%;
+      font-family: Arial;
+      
+    }
+      div#show div.fin{
+        width: 100%;
+        clear: both;
+        background: #ff6b6b;
+        font-family: Arial;
+         text-align: center;
+      }
+</style>
+
+
+  </head>
+  <body>
+   
+   <div id="show"></div>
+
+    <script>
+
+      const trabajos = [
+      {
+        title: "Igual a Jesús",
+        category:"UX",
+        photo: "igual a jesus.png",
+        description: "Proyecto eclesiastico para un evento infantil bajo el concepto central de que los niños deben aspirar a parecerse a Jesús en su forma de ser",
+      },
+      {
+        title: "Lego ironman ",
+        category: "UX",
+        photo: "ironman lego.jpg",
+        description: "Este proyecto corresponde al examen final del curso Diseño por Computación I y consistió en la creación de un modelo 3D de Iron Man en formato LEGO"
+      },
+      {
+        title: "Turi",
+        category: "destacado",
+        photo: "turi.jpeg",
+        description: "Junto a la subsecretaria de turismo como contraparte, el encargo buscaba potenciar el turismo en Chile",
+      },
+      {
+        title: "Chicas pesadas",
+        category: "UX",
+        photo: "album.png",
+        description: " Este proyecto fue desarrollado en el marco del Taller de Conceptualización y Problematización y consistió en la creación de un álbum de stickers",
+      },
+      {
+        title: "Tugas",
+        category: "UX",
+        photo: "tugas.png",
+        description: " Proyecto realizado para niños con sensibilidad auditiva, en el que se creo un gorro en forma de tortuga para darle un ritmo ludico",
+      },
+      {
+        title: "Opti+",
+        category: "destacado",
+        photo: "opti.jpeg",
+        description: "La municipalidad de Peñalolen como contraparte nos desafio a mejorar su programa reutiliza con sentido",
+      },
+      ];
+
+      const parrafos = document.querySelector("#show");
+
+      trabajos.forEach((v) => {
+        parrafos.innerHTML += `
+      <div class="${v.category}">
+        <h1>${v.title}</h1>
+        <img src="${v.photo}"/>
+        <p>${v.description}</p>
+        </div>`;
+      });
+
+      parrafos.innerHTML += '<div class="fin">Fin!!</div>'
+
+    </script>
+  </body>
+</html>
+    
+   
